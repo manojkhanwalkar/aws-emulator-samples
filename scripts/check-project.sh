@@ -14,7 +14,7 @@
 # Needs: curl, python3. Downloads about 3 MB; changes nothing.
 # Run:   scripts/check-project.sh                                  (this project's operations, the
 #                                                                    installed emulator's version)
-#        scripts/check-project.sh -f my-ops.txt -r v1.0.531 -v     (your list, a given release,
+#        scripts/check-project.sh -f my-ops.txt -r v1.0.1373 -v    (your list, a given release,
 #                                                                    and the failing tests by name)
 set -euo pipefail
 
@@ -33,7 +33,7 @@ done
 # The release whose scores apply: the installed emulator's version, unless one is given.
 if [[ -z "$RELEASE" ]]; then
   if ! command -v aws-emulator >/dev/null; then
-    echo "aws-emulator is not installed: name a release with -r, for example -r v1.0.531" >&2
+    echo "aws-emulator is not installed: name a release with -r, for example -r v1.0.1373" >&2
     exit 2
   fi
   RELEASE="v$(aws-emulator -v | awk '/^Version:/ {print $2}')"

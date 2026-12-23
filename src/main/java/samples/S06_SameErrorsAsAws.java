@@ -60,7 +60,7 @@ public final class S06_SameErrorsAsAws {
         }
 
         // A gap, not an invalid call: SNS Publish straight to a phone number (SMS) is valid on AWS, but
-        // emulator 1.0.531 does not implement it yet, so it answers HTTP 501 NotImplemented. (The number
+        // emulator 1.0.1373 does not implement it yet, so it answers HTTP 501 NotImplemented. (The number
         // is a fictional 555 one. A later emulator version may implement this, and then it succeeds.)
         try (SnsClient sns = emulator.client(SnsClient.builder())) {
             expectError("SNS Publish to a phone number (not implemented yet)", AwsServiceException.class,

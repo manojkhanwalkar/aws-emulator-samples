@@ -23,7 +23,7 @@ import software.amazon.awssdk.services.sqs.SqsClient;
  * <p>This is how you would test infrastructure as code together with the code that uses it: the same
  * template you deploy to AWS creates the resources in the emulator, and the stack's outputs tell your
  * code their names. Support for CloudFormation varies by resource type (see the fidelity scores);
- * these three common types work in emulator 1.0.531.
+ * these three common types work in emulator 1.0.1373.
  *
  * <p>It also shows a classic: a stack whose bucket still holds objects. On AWS, {@code DeleteStack}
  * then fails ({@code DELETE_FAILED}, "The bucket you tried to delete is not empty"); empty the bucket
