@@ -15,9 +15,9 @@ import software.amazon.awssdk.services.lambda.model.LogType;
 /**
  * Sample 16: AWS Lambda. Deploy small functions from zip files built in code, and invoke them.
  *
- * <p>The emulator does not just store functions: it <b>runs</b> them, on your machine. Emulator 1.0.531
- * runs the <b>Python</b> and <b>Node.js</b> runtimes with interpreters built into the emulator (for
- * Python it reports RustPython, a Python 3.12 written in Rust; Node.js code runs in a built-in
+ * <p>The emulator does not just store functions: it <b>runs</b> them, on your machine. Emulator 1.0.1373
+ * runs the <b>Python</b> and <b>Node.js</b> runtimes with interpreters built into the emulator (the
+ * Python one is written in Rust and reports Python 3.12.0; Node.js code runs in a built-in
  * JavaScript engine that reports the runtime's major version). So:
  * <ul>
  *   <li>Pure Python and JavaScript code works. Libraries with native code (C extensions, native Node

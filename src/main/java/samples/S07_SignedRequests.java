@@ -21,7 +21,7 @@ import software.amazon.awssdk.services.sts.model.StsException;
  * The sample makes three calls and prints the outcome of each:
  * <ol>
  *   <li>Signed with this run's keys: accepted.</li>
- *   <li>Signed with keys the emulator did not issue: HTTP 403. Emulator 1.0.531 answers STS's own error
+ *   <li>Signed with keys the emulator did not issue: HTTP 403. Emulator 1.0.1373 answers STS's own error
  *       for an unknown key, {@code InvalidClientTokenId}. (The emulator guide also lists
  *       {@code AccessDenied}, "Sign the request with the emulator credentials", for keys it does not
  *       accept; either way it is a 403 refusal.)</li>

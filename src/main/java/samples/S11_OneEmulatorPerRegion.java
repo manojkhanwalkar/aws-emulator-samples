@@ -18,7 +18,7 @@ import software.amazon.awssdk.services.dynamodb.model.ScalarAttributeType;
  *
  * <p>The emulator accepts any Region in a request, but the guide warns: "it doesn't keep resources
  * separate by Region or account. Some services share resources across all Regions, and others keep
- * them per Region." Part 1 shows both kinds in emulator 1.0.531:
+ * them per Region." Part 1 shows both kinds in emulator 1.0.1373:
  * <ul>
  *   <li>a DynamoDB table made in us-east-1 is not visible from eu-west-1 (as on AWS), but</li>
  *   <li>a CloudWatch Logs log group made in us-east-1 <i>is</i> listed from eu-west-1 (on AWS it would

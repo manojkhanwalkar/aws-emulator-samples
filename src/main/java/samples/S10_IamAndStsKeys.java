@@ -23,9 +23,10 @@ import software.amazon.awssdk.services.sts.model.Credentials;
  * <p><b>This is not a permission test.</b> The emulator does not evaluate IAM policies the way AWS does.
  * Some services check the policies of users and roles you create in it, others don't; a request signed
  * with the emulator's own key is never denied; bucket policies and KMS key policies are never checked.
- * The sample prints what happens so you can see it: S3 refuses the new user until it has a policy, but
- * SQS (in emulator 1.0.531) lets it list queues with no policy at all, which AWS would refuse. Test
- * permissions on real AWS.
+ * The sample prints what happens so you can see it: S3 and SQS refuse the new user until it has a policy,
+ * as AWS does (emulator 1.0.531 still let it list SQS queues with no policy at all; 1.0.1373 does
+ * not).
+ * Test permissions on real AWS.
  */
 public final class S10_IamAndStsKeys {
 

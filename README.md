@@ -157,7 +157,7 @@ what it creates, so you can run them again and again against the same emulator.
 
 ## Example output
 
-An excerpt, from emulator 1.0.531 (names, ports and your home folder differ):
+An excerpt, from emulator 1.0.1373 (names, ports and your home folder differ):
 
 ```text
 == 1. Connect and check ==
@@ -203,7 +203,7 @@ All samples ran.
   emulator per Region on separate ports.
 - **Fidelity varies by service.** Where an operation is implemented, the emulator aims for the same
   results and errors as AWS. An operation that isn't implemented yet answers HTTP 501
-  `NotImplemented`, so you notice at once. For example, version 1.0.531 doesn't implement SNS `Publish` to
+  `NotImplemented`, so you notice at once. For example, version 1.0.1373 doesn't implement SNS `Publish` to
   a phone number (SMS), as sample 6 shows. AWS publishes per-service
   [fidelity scores](https://github.com/aws/aws-emulator/releases) with each release. Write your tests to
   expect what AWS does, not what the emulator does today.
@@ -272,7 +272,7 @@ same way, one `service:Operation` per line):
 
 ```bash
 scripts/check-project.sh                          # the installed emulator's release
-scripts/check-project.sh -r v1.0.531 -v           # a given release; -v names the failing tests
+scripts/check-project.sh -r v1.0.1373 -v          # a given release; -v names the failing tests
 scripts/check-project.sh -f my-operations.txt     # your project's operations
 ```
 
@@ -289,9 +289,10 @@ you depend on (`behavioral/<service>/check_<name>.py`) to see whether they check
 relies on. To run fidelity tests yourself against a newer emulator, use the suite's own runner
 (`fidelity-tests-runner`, see its README; it needs [uv](https://docs.astral.sh/uv/)).
 
-### Gaps found in emulator 1.0.531
+### Gaps found in emulator 1.0.1373
 
-Found with 1.0.531 and still there in 1.0.550 (reported as aws/aws-emulator#584, #585 and on #539). CI
+Checked with 1.0.1373 (released 2026-12-23). Earlier releases had one more gap, now fixed: in 1.0.531 an IAM
+user with no policy could still list SQS queues (aws/aws-emulator#585); 1.0.1373 refuses it, as AWS does. CI
 installs the newest LTS release, so a fix in a later version shows up as a failing sample: update the
 sample and this table then.
 
@@ -299,14 +300,13 @@ The samples show these honestly rather than hiding them; each prints what the em
 
 | Where | What the emulator does | What AWS does |
 |---|---|---|
-| IAM policies (10) | An IAM user with no policy is refused by S3 and DynamoDB, but SQS `ListQueues` succeeds | Refuses all three |
-| Regions (11) | DynamoDB, SQS, SNS, KMS, Secrets Manager and SSM keep resources per Region, but CloudWatch Logs log groups are shared by every Region | Every one of these is regional |
-| Lambda runtimes (16) | Runs `python3.x` (in a built-in RustPython that reports Python 3.12, whatever the runtime says) and `nodejs*.x` (a built-in engine that reports `v20.0.0`, `v22.0.0`...). Other runtimes (`java21`, `ruby3.3`, `provided.al2023`, `dotnet8`) can be created, but `Invoke` fails with HTTP 502 `InvalidRuntimeException` | Runs every supported runtime |
+| Regions (11) | DynamoDB, SQS, SNS, KMS, Secrets Manager and SSM keep resources per Region, but CloudWatch Logs log groups are shared by every Region (aws/aws-emulator#584) | Every one of these is regional |
+| Lambda runtimes (16) | Runs `python3.x` (in a built-in interpreter that reports Python 3.12.0, whatever the runtime says) and `nodejs*.x` (a built-in engine that reports `v20.0.0`, `v22.0.0`...). Other runtimes (`java21`, `ruby3.3`, `provided.al2023`, `dotnet8`) can be created, but `Invoke` fails with HTTP 502 `InvalidRuntimeException` | Runs every supported runtime |
 | Lambda isolation (16) | Function code runs on your machine with your user's permissions | Runs in an isolated environment |
 | Step Functions (17) | `StartSyncExecution` works only with host prefix injection off (`sync-127.0.0.1` does not resolve); `Emulator.client(...)` turns it off, as the guide advises | (Not an emulator gap: AWS needs the prefix) |
-| Key and bucket policies | Never checked (see the guide's Security page) | Checked |
+| Key and bucket policies | Never checked, as the guide's Security page says (not retested for 1.0.1373) | Checked |
 
-Everything else these samples try behaves as on AWS in 1.0.531, including some details that are easy
+Everything else these samples try behaves as on AWS in 1.0.1373, including some details that are easy
 to get wrong: S3 and EventBridge refuse to deliver to a queue whose policy does not allow them, S3 sends
 an `s3:TestEvent` first, `DeleteStack` fails on a non-empty
 bucket, `TransactionCanceledException` carries per-item reasons, TTL starts as `ENABLING`, expired
